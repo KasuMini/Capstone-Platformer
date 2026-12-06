@@ -62,8 +62,8 @@ public class ArmManager : MonoBehaviour
         _playerInput.actions.FindAction("Left Trigger").started += LeftArmTriggered;
         _playerInput.actions.FindAction("Right Trigger").started += RightArmTriggered;
 
-        _playerInput.actions.FindAction("Left Bumper").started += LeftBumperTriggered;
-        _playerInput.actions.FindAction("Right Bumper").started += RightBumperTriggered;
+        //_playerInput.actions.FindAction("Left Bumper").started += LeftBumperTriggered;
+        //_playerInput.actions.FindAction("Right Bumper").started += RightBumperTriggered;
 
 
     }
@@ -72,8 +72,8 @@ public class ArmManager : MonoBehaviour
         _playerInput.actions.FindAction("Left Trigger").started -= LeftArmTriggered;
         _playerInput.actions.FindAction("Right Trigger").started -= RightArmTriggered;
 
-        _playerInput.actions.FindAction("Left Bumper").started -= LeftBumperTriggered;
-        _playerInput.actions.FindAction("Right Bumper").started -= RightBumperTriggered;
+        //_playerInput.actions.FindAction("Left Bumper").started -= LeftBumperTriggered;
+        //_playerInput.actions.FindAction("Right Bumper").started -= RightBumperTriggered;
     }
     
 
@@ -116,21 +116,23 @@ public class ArmManager : MonoBehaviour
         _leftArmItem.TriggerAction();
     }
 
-    public void LeftBumperTriggered(InputAction.CallbackContext context)
+    /* Commented out for catchup/redesign purposes
+     * public void LeftBumperTriggered(InputAction.CallbackContext context)
     {
         if (!_leftItemManager.ItemInCollider)
         {
             return;
         }
         EquipLeft(_leftItemManager.ItemInCollider);
-    }
+    } */
 
     //might be better just to pass in the input action when possessing item, so the item itself can control how it handles input
     public void RightArmTriggered(InputAction.CallbackContext context)
     {
         _rightArmItem.TriggerAction();
     }
-    public void RightBumperTriggered(InputAction.CallbackContext context)
+    /* Commented out for catchup/redesign purposes
+     * public void RightBumperTriggered(InputAction.CallbackContext context)
     {
         print("RIGHT");
         if (!_rightItemManager.ItemInCollider)
@@ -138,5 +140,5 @@ public class ArmManager : MonoBehaviour
             return;
         }
         EquipRight(_rightItemManager.ItemInCollider);
-    }
+    } */
 }

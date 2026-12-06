@@ -1,9 +1,17 @@
 using UnityEngine;
+using CustomEvents.Andrew;
 
-public class ShieldItem : PlayerItem
+namespace Items.Andrew
 {
-    public override void TriggerAction()
+    public class ShieldItem : PlayerItem
     {
-        print("shield triggered");
+        [SerializeField] private LayerMask _layerMask;
+        private Vector2 _playerPos;
+        private Vector2 _pivotPos;
+
+        public override void TriggerAction()
+        {
+            
+        }
     }
 }
