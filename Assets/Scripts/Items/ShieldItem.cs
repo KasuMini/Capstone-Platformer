@@ -1,5 +1,6 @@
 using UnityEngine;
 using CustomEvents.Andrew;
+using Unity.VisualScripting;
 
 namespace Items.Andrew
 {
@@ -13,7 +14,10 @@ namespace Items.Andrew
 
         [SerializeField] private float _frequency;
         private Vector2 _collisionPosition;
-        
+
+        public int MaxRopeFrameCount;
+        private int _ropeFrameCount;
+
 
         public override void TriggerAction()
         {
@@ -35,6 +39,21 @@ namespace Items.Andrew
 
                 GameObject.DestroyImmediate(_springJoint);
                 _springJoint = rope;
+                _ropeFrameCount = 0;
+            }
+        }
+
+        private void FixedUpdate()
+        {
+            if (_springJoint != null)
+            {
+                _ropeFrameCount++;
+
+                if (_ropeFrameCount > MaxRopeFrameCount)
+                {
+                    GameObject.DestroyImmediate(_springJoint);
+                    _ropeFrameCount = 0;
+                }
             }
         }
 
